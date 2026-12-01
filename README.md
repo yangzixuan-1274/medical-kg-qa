@@ -2,7 +2,7 @@
 
 数据用天池中文医疗对话数据集，全量 75.2 万条问答，最终建成 251 个节点、9232 条关系的 TuGraph 图谱，配一个可以做 Text2Cypher 问答的可视化平台。
 
-仓库分四块：`scripts/` 是清洗、抽取、入库、评测的全套流水线；`schema/` 与 `prompts/` 放建模定义和各类 Prompt 模板；`evaluation/` 存测试集、指标和抽检记录；`backend/` 是 FastAPI 接口加单页前端。实现过程、数据和结论都写在 `reports/实验报告.md`（另附 Word 版），配图在 `reports/screenshots/`。
+仓库分四块：`scripts/` 是清洗、抽取、入库、评测的全套流水线；`schema/` 与 `prompts/` 放建模定义和各类 Prompt 模板；`evaluation/` 存测试集、指标和抽检记录；`backend/` 是 FastAPI 接口加单页前端。实现过程、数据和结论都写在 `reports/实验报告.md`，配图在 `reports/screenshots/`。
 
 ## 目录结构
 
@@ -21,7 +21,7 @@ medical_kg_qa/
 ├── evaluation/             # 测试集、P/R/F1、基线与消融、质量评分、关系抽检
 ├── backend/                # FastAPI 接口与单页前端
 └── reports/
-    ├── 实验报告.md / .docx
+    ├── 实验报告.md
     ├── 配图索引.md
     └── screenshots/        # 21 项截图与命令输出
 ```
@@ -63,7 +63,7 @@ medical_kg_qa/
 
 40 条金标准（四类各 10 条）由规则和大模型双路预标注、再按规范审改定稿，得到 299 个实体、99 条关系，剔除的 132 项共现误标记在 `annotation_gold_changes.csv`。评测下来规则法 NER F1 0.428、RE 0.195，大模型法 NER F1 0.938、RE 0.600，515 行错误明细可以直接翻开看。
 
-报告主文档是 `reports/实验报告.md`，另导了 Word 版；21 张配图和命令输出在 `reports/screenshots/`。
+报告主文档是 `reports/实验报告.md`；21 张配图和命令输出在 `reports/screenshots/`。
 
 ## 数据与复现
 
