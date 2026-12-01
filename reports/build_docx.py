@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把实验报告 Markdown 导出为 Word .docx（python-docx）。
+"""把技术报告 Markdown 导出为 Word .docx（python-docx）。
 - 标题层级、段落、表格、代码块、项目符号按 Markdown 结构渲染；
 - screenshots/ 下有效 PNG 按报告引用插入；命令输出 .txt 以代码块呈现。
 """
@@ -12,9 +12,9 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-MD = os.path.join(BASE, "实验报告.md")
+MD = os.path.join(BASE, "技术报告.md")
 SHOT = os.path.join(BASE, "screenshots")
-OUT = os.environ.get("DOCX_OUT") or os.path.join(BASE, "实验报告.docx")
+OUT = os.environ.get("DOCX_OUT") or os.path.join(BASE, "技术报告.docx")
 
 CN_FONT = "宋体"
 CN_HEI = "黑体"
@@ -137,6 +137,25 @@ def main():
 
         stripped = line.strip()
         if not stripped:
+            i += 1
+            continue
+
+        # 独立图片段落：![说明](screenshots/xx.png)
+        m_img = re.fullmatch(r"!\[(.*?)\]\(screenshots/([^)]+)\)", stripped)
+        if m_img:
+            alt, fname = m_img.group(1), m_img.group(2)
+            path = os.path.join(SHOT, fname)
+            if os.path.exists(path):
+                try:
+                    doc.add_picture(path, width=Inches(5.8))
+                    cap = doc.add_paragraph()
+                    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    r = cap.add_run(alt or fname)
+                    set_run_font(r, 9, cn=CN_HEI)
+                except Exception as e:
+                    p = doc.add_paragraph()
+                    r = p.add_run(f"[图片插入失败: {fname}: {e}]")
+                    set_run_font(r, 9)
             i += 1
             continue
 
