@@ -1,0 +1,14 @@
+子集条数: 40
+group
+消化/肝病    10
+神经       10
+心血管      10
+其他内科     10
+
+已生成标注模板: C:\Users\DELL\Desktop\专业综合实践\3\medical_kg_qa\scripts\..\data\annotation\annotation_template.csv
+
+各方向样例:
+[消化/肝病] 消化内科 | 这是肛门湿疹吗?
+[神经] 神经内科 | 突发性癫痫怎么办
+[心血管] 心血管内科 | 心梗应吃什么食物
+[其他内科] 内分泌科 | 亚急性坏甲状腺炎

@@ -1,0 +1,6 @@
+﻿字段,来源表,含义,处置,用途,缺失/清洗处理,入库去向
+department,对话 CSV,原始科室标签,归并到 12 个标准科室,Department 节点依据,未命中归「其他」,department 字段
+title,对话 CSV,问题标题,保留；过长时退回 ask,问题概括,去空白,question 字段
+ask,对话 CSV,患者病情描述,保留并清洗,NER/RE 原文来源,去空白、合并连续空白,ask 字段（辅助证据）
+answer,对话 CSV,医生回答（answer 字段）,保留并清洗,答案本体 + 关系证据，优先级高于问题,过滤 <10 字、去重,answer 字段
+source_file,派生,来源分科文件,保留,溯源,—,source_file 属性

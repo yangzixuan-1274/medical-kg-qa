@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>医疗知识图谱问答系统</title>
+  <script src="/static/cytoscape.min.js?v=5"></script>
+  <style>
+    :root {
+      --bg: #ffffff; --panel: #f7f8fa; --border: #e3e6ea; --text: #1f2329;
+      --muted: #646a73; --accent: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 18px 24px; border-bottom: 1px solid var(--border); }
+    header h1 { font-size: 20px; }
+    header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    nav { display: flex; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    nav button { border: 1px solid var(--border); background: var(--panel); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab { display: none; padding: 24px; }
+    .tab.active { display: block; }
+    #cy { width: 100%; height: 560px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+    .ask-bar { display: flex; gap: 10px; margin-bottom: 16px; }
+    .ask-bar input { flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    .ask-bar button { padding: 10px 20px; background: var(--accent); color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; background: var(--panel); }
+    .card h3 { font-size: 15px; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #eef1f5; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .answer-item { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+    .evidence { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; margin-right: 6px; }
+    .fallback-graph { display: flex; flex-wrap: wrap; gap: 18px; padding: 10px; }
+    .fb-group { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; min-width: 200px; }
+    .fb-group h4 { font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+    .fb-row { font-size: 13px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
+    .fb-row:last-child { border-bottom: none; }
+    .fb-node { display: inline-block; padding: 3px 10px; border-radius: 8px; color: #fff; font-size: 13px; }
+    .fb-edge { color: var(--muted); font-size: 12px; margin: 0 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>医疗知识图谱问答系统</h1>
+    <p>TuGraph + Text2Cypher · 图谱浏览 / 智能问答 / Schema / 评测结果</p>
+  </header>
+
+  <nav>
+    <button class="active" data-tab="graph">图谱浏览</button>
+    <button data-tab="ask">智能问答</button>
+    <button data-tab="schema">Schema 视图</button>
+    <button data-tab="evaluation">评测结果</button>
+  </nav>
+
+  <section id="graph" class="tab active">
+    <div id="cy"></div>
+    <div id="fallback"></div>
+    <p class="muted" style="margin-top:10px;">节点颜色按类型区分；点击节点可查看属性，边标签为关系类型。</p>
+  </section>
+
+  <section id="ask" class="tab">
+    <div class="ask-bar">
+      <input id="question" placeholder="例如：糖尿病有哪些常见症状？ / 癫痫可以做哪些检查？" />
+      <button onclick="ask()">提问</button>
+    </div>
+    <div class="card">
+      <h3>生成的 Cypher（只读）</h3>
+      <pre id="cypher" class="muted">—</pre>
+    </div>
+    <div class="card">
+      <h3>回答与证据</h3>
+      <div id="answers">请输入问题开始查询。</div>
+    </div>
+  </section>
+
+  <section id="schema" class="tab">
+    <div class="card"><h3>节点类型</h3><table id="schema-nodes"></table></div>
+    <div class="card"><h3>关系类型</h3><table id="schema-rel"></table></div>
+  </section>
+
+  <section id="evaluation" class="tab">
+    <div class="card"><h3>基线 / 消融实验对照</h3><table id="eva-exp"></table></div>
+    <div class="card"><h3>实体抽取指标（P / R / F1）</h3><table id="eva-ner"></table></div>
+    <div class="card"><h3>关系抽取指标</h3><table id="eva-re"></table></div>
+    <div class="card"><h3>错误明细（漏抽 / 误抽）</h3><table id="eva-err"></table></div>
+  </section>
+
+  <script src="/static/app.js?v=9"></script>
+</body>
+</html>

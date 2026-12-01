@@ -1,0 +1,139 @@
+[
+  {
+    "text": "高血压患者出现头晕，医生建议测量血压。",
+    "entities": [
+      {
+        "text": "高血压",
+        "type": "Disease",
+        "standard_name": "高血压"
+      },
+      {
+        "text": "头晕",
+        "type": "Symptom",
+        "standard_name": "头晕"
+      },
+      {
+        "text": "测量血压",
+        "type": "Examination",
+        "standard_name": "血压测定"
+      }
+    ],
+    "relations": [
+      {
+        "head": "高血压",
+        "rel": "HAS_SYMPTOM",
+        "tail": "头晕",
+        "evidence": "高血压患者出现头晕",
+        "scope": "general"
+      },
+      {
+        "head": "高血压",
+        "rel": "REQUIRES_EXAM",
+        "tail": "血压测定",
+        "evidence": "医生建议测量血压",
+        "scope": "case_specific"
+      }
+    ]
+  },
+  {
+    "text": "糖尿病常见多饮、多尿，可服用二甲双胍控制血糖。",
+    "entities": [
+      {
+        "text": "糖尿病",
+        "type": "Disease",
+        "standard_name": "糖尿病"
+      },
+      {
+        "text": "多饮",
+        "type": "Symptom",
+        "standard_name": "多饮"
+      },
+      {
+        "text": "多尿",
+        "type": "Symptom",
+        "standard_name": "多尿"
+      },
+      {
+        "text": "二甲双胍",
+        "type": "Drug",
+        "standard_name": "二甲双胍"
+      }
+    ],
+    "relations": [
+      {
+        "head": "糖尿病",
+        "rel": "HAS_SYMPTOM",
+        "tail": "多饮",
+        "evidence": "糖尿病常见多饮、多尿",
+        "scope": "general"
+      },
+      {
+        "head": "糖尿病",
+        "rel": "HAS_SYMPTOM",
+        "tail": "多尿",
+        "evidence": "糖尿病常见多饮、多尿",
+        "scope": "general"
+      },
+      {
+        "head": "糖尿病",
+        "rel": "USES_DRUG",
+        "tail": "二甲双胍",
+        "evidence": "可服用二甲双胍控制血糖",
+        "scope": "general"
+      }
+    ]
+  },
+  {
+    "text": "癫痫反复发作，建议做头颅MR检查，必要时转诊心内科以外的神经内科评估。",
+    "entities": [
+      {
+        "text": "癫痫",
+        "type": "Disease",
+        "standard_name": "癫痫"
+      },
+      {
+        "text": "反复发作",
+        "type": "Symptom",
+        "standard_name": "反复发作"
+      },
+      {
+        "text": "头颅MR检查",
+        "type": "Examination",
+        "standard_name": "头颅MR检查"
+      },
+      {
+        "text": "心内科",
+        "type": "Department",
+        "standard_name": "心血管内科"
+      },
+      {
+        "text": "神经内科",
+        "type": "Department",
+        "standard_name": "神经内科"
+      }
+    ],
+    "relations": [
+      {
+        "head": "癫痫",
+        "rel": "HAS_SYMPTOM",
+        "tail": "反复发作",
+        "evidence": "癫痫反复发作",
+        "scope": "general"
+      },
+      {
+        "head": "癫痫",
+        "rel": "REQUIRES_EXAM",
+        "tail": "头颅MR检查",
+        "evidence": "建议做头颅MR检查",
+        "scope": "case_specific"
+      },
+      {
+        "head": "癫痫",
+        "rel": "BELONGS_TO",
+        "tail": "神经内科",
+        "evidence": "必要时转诊心内科以外的神经内科评估",
+        "scope": "case_specific"
+      }
+    ]
+  }
+]

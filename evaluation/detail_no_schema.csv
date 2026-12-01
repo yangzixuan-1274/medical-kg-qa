@@ -1,0 +1,18 @@
+﻿qid,question,variant,cypher,valid,n_answers,hit,message
+Q001,糖尿病有哪些常见症状？,no_schema,"MATCH (d:Disease)-[r:HAS_SYMPTOM]->(s:Symptom)
+WHERE d.name = '糖尿病'
+RETURN s.name AS symptom, r.qa_id AS qa_id, r.evidence AS evidence",True,68,1.0,查询到 68 条记录。
+Q002,癫痫可以做哪些检查？,no_schema,"MATCH (d:Disease)-[r:REQUIRES_EXAM]->(e:Examination)
+WHERE d.name = '癫痫'
+RETURN e.name AS examination, r.qa_id AS source, r.evidence AS evidence",True,26,1.0,查询到 26 条记录。
+Q003,高血压属于哪个科室？,no_schema,"MATCH (d:Disease)-[r:BELONGS_TO_DEPARTMENT]->(dep:Department)
+WHERE d.name = '高血压'
+RETURN dep.name AS department, r.qa_id AS source, r.evidence AS evidence",True,0,0.0,当前图谱中未查到相关记录。
+Q004,糖尿病用什么药？,no_schema,"MATCH (d:Disease)-[r:HAS_DRUG]->(drug:Drug)
+WHERE d.name = '糖尿病'
+RETURN drug.name AS drug, r.qa_id AS source, r.evidence AS evidence;",True,0,0.0,当前图谱中未查到相关记录。
+Q005,偏头痛和哪些疾病相似？,no_schema,"// NO_ANSWER
+// 缺少疾病-疾病相似关系（如 SIMILAR_TO），图谱未提供该关联定义。",False,0,0.0,当前图谱无法回答：尚未建立问题所需的关联。
+Q006,水痘吃什么抗生素？,no_schema,"MATCH (d:Disease)-[r:HAS_DRUG]->(drug:Drug)
+WHERE d.name = '水痘' AND drug.category = '抗生素'
+RETURN drug.name AS drug, r.qa_id AS source, r.evidence AS evidence",True,0,0.0,当前图谱中未查到相关记录。

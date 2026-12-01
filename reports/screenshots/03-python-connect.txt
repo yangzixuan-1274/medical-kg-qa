@@ -1,0 +1,2 @@
+连接成功: http://127.0.0.1:7070 图谱: epinions_trust
+[{'label': '[User]', 'cnt': 75879}]

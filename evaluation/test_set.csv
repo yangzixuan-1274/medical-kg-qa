@@ -1,0 +1,7 @@
+qid,question,standard_cypher,expected_answer,answerable,intent
+Q001,糖尿病有哪些常见症状？,MATCH (d:Disease)-[:HAS_SYMPTOM]->(s:Symptom) WHERE d.name='糖尿病' RETURN s.name AS symptom,多饮;多尿,1,症状查询
+Q002,癫痫可以做哪些检查？,MATCH (d:Disease)-[:REQUIRES_EXAM]->(e:Examination) WHERE d.name='癫痫' RETURN e.name AS examination,头颅MR,1,检查查询
+Q003,高血压属于哪个科室？,MATCH (d:Disease)-[:BELONGS_TO]->(dep:Department) WHERE d.name='高血压' RETURN dep.name AS department,心内科,1,科室查询
+Q004,糖尿病用什么药？,MATCH (d:Disease)-[:USES_DRUG]->(dr:Drug) WHERE d.name='糖尿病' RETURN dr.name AS drug,二甲双胍,1,药物查询
+Q005,偏头痛和哪些疾病相似？,MATCH (d:Disease)-[:SIMILAR_TO]->(x:Disease) WHERE d.name='偏头痛' RETURN x.name AS similar, ,0,图谱未建相似关系
+Q006,水痘吃什么抗生素？,MATCH (d:Disease)-[:USES_DRUG]->(dr:Drug) WHERE d.name='水痘' RETURN dr.name AS drug, ,0,超出图谱覆盖

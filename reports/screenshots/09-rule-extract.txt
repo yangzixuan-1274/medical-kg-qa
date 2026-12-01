@@ -1,0 +1,12 @@
+高血压患者出现头晕，医生建议测量血压。
+  实体: [('高血压', 'Disease'), ('头晕', 'Symptom'), ('血压测定', 'Examination')]
+  关系: {'head': '高血压', 'rel': 'HAS_SYMPTOM', 'tail': '头晕', 'evidence': '血压患者出现头晕', 'scope': 'general'}
+  关系: {'head': '高血压', 'rel': 'RECOMMENDS_EXAM', 'tail': '血压测定', 'evidence': '血压患者出现头晕，医生建议测量', 'scope': 'case_specific'}
+
+癫痫可以做哪些检查？
+  实体: [('癫痫', 'Disease')]
+
+糖尿病患者多饮多尿，服用二甲双胍。
+  实体: [('糖尿病', 'Disease'), ('多饮', 'Symptom'), ('多尿', 'Symptom'), ('二甲双胍', 'Drug')]
+  关系: {'head': '糖尿病', 'rel': 'USES_DRUG', 'tail': '二甲双胍', 'evidence': '尿病患者多饮多尿，服用二甲', 'scope': 'general'}
+

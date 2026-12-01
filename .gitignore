@@ -1,0 +1,27 @@
+# ===== 密钥与环境变量（切勿提交真实 Key）=====
+config/.env
+*.env
+!*.env.example
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ===== 原始与大体积数据（由脚本再生，不进 Git）=====
+data/raw/
+data/processed/qa_clean.csv
+data/processed/subset_sample.csv
+data/processed/extracted_nodes.csv
+data/processed/extracted_edges.csv
+
+# ===== 系统/编辑器 =====
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== 打包与临时文件 =====
+*.zip
+~$*

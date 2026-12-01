@@ -1,0 +1,17 @@
+﻿qid,question,variant,cypher,valid,n_answers,hit,message
+Q001,糖尿病有哪些常见症状？,text2cypher,"MATCH (d:Disease)-[r:HAS_SYMPTOM]->(s:Symptom)
+WHERE d.name = '糖尿病'
+RETURN s.name AS symptom, r.qa_id AS qa_id, r.evidence AS evidence",True,68,1.0,查询到 68 条记录。
+Q002,癫痫可以做哪些检查？,text2cypher,"MATCH (d:Disease)-[r:REQUIRES_EXAM]->(e:Examination)
+WHERE d.name = '癫痫'
+RETURN e.name AS examination, r.qa_id AS qa_id, r.evidence AS evidence",True,26,1.0,查询到 26 条记录。
+Q003,高血压属于哪个科室？,text2cypher,"MATCH (d:Disease)-[r:BELONGS_TO]->(dept:Department)
+WHERE d.name = '高血压'
+RETURN dept.name AS department, r.qa_id AS source, r.evidence AS evidence",True,6,1.0,查询到 6 条记录。
+Q004,糖尿病用什么药？,text2cypher,"MATCH (d:Disease)-[r:USES_DRUG]->(drug:Drug)
+WHERE d.name = '糖尿病'
+RETURN drug.name AS drug, r.qa_id AS qa_id, r.evidence AS evidence",True,35,1.0,查询到 35 条记录。
+Q005,偏头痛和哪些疾病相似？,text2cypher,"MATCH (d:Disease)-[r:SIMILAR_TO]-(other:Disease)
+WHERE d.name = '偏头痛' AND other.name <> '偏头痛'
+RETURN other.name AS similar_disease, r.qa_id AS source, r.evidence AS evidence",True,0,0.0,当前图谱中未查到相关记录。
+Q006,水痘吃什么抗生素？,text2cypher,// NO_ANSWER：无法按“抗生素”筛选，图谱缺少 Drug 类型/分类属性或相关药品分类关联。,False,0,0.0,当前图谱无法回答：尚未建立问题所需的关联。

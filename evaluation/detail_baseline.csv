@@ -1,0 +1,7 @@
+﻿qid,question,variant,cypher,valid,n_answers,hit,message
+Q001,糖尿病有哪些常见症状？,baseline,"MATCH (d:Disease)-[r:HAS_SYMPTOM]->(n) WHERE d.name='糖尿病' RETURN n.name AS symptom, r.qa_id AS qa_id, r.evidence AS evidence",True,68,1.0,查询到 68 条记录（模板基线）。
+Q002,癫痫可以做哪些检查？,baseline,"MATCH (d:Disease)-[r:REQUIRES_EXAM]->(n) WHERE d.name='癫痫' RETURN n.name AS examination, r.qa_id AS qa_id, r.evidence AS evidence",True,26,1.0,查询到 26 条记录（模板基线）。
+Q003,高血压属于哪个科室？,baseline,"MATCH (d:Disease)-[r:BELONGS_TO]->(n) WHERE d.name='高血压' RETURN n.name AS department, r.qa_id AS qa_id, r.evidence AS evidence",True,6,1.0,查询到 6 条记录（模板基线）。
+Q004,糖尿病用什么药？,baseline,"MATCH (d:Disease)-[r:USES_DRUG]->(n) WHERE d.name='糖尿病' RETURN n.name AS drug, r.qa_id AS qa_id, r.evidence AS evidence",True,35,1.0,查询到 35 条记录（模板基线）。
+Q005,偏头痛和哪些疾病相似？,baseline,,False,0,0.0,当前图谱无法回答：未识别出症状/用药/科室/检查类意图。
+Q006,水痘吃什么抗生素？,baseline,,False,0,0.0,当前图谱无法回答：问题中未识别到已收录的疾病。

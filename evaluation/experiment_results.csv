@@ -1,0 +1,6 @@
+﻿variant,total,answerable,cypher_valid,answer_hit,refuse_correct,note
+baseline,6,4,1.0,1.0,1.0,模板基线真实跑测试集；答案命中含规则误挂噪声
+text2cypher,6,4,1.0,1.0,1.0,"大模型链路（开关: {'use_schema': True, 'use_evidence': True, 'use_guard': True}）真实跑测试集"
+no_schema,6,4,1.0,0.5,1.0,"大模型链路（开关: {'use_schema': False, 'use_evidence': True, 'use_guard': True}）真实跑测试集"
+no_evidence,6,4,1.0,1.0,1.0,"大模型链路（开关: {'use_schema': True, 'use_evidence': False, 'use_guard': True}）真实跑测试集"
+no_guard,6,4,1.0,1.0,1.0,"大模型链路（开关: {'use_schema': True, 'use_evidence': True, 'use_guard': False}）真实跑测试集"
