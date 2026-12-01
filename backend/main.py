@@ -78,8 +78,11 @@ def evaluation():
     """读取 evaluation 目录下的指标表，供平台展示。"""
     eva = os.path.join(BASE, "evaluation")
     out = {"ner": [], "re": [], "errors": [], "experiments": []}
-    for key, fname in [("ner", "entity_metrics.csv"), ("re", "relation_metrics.csv")]:
+    for key, fname in [("ner", "ner_metrics.csv"), ("re", "re_metrics.csv")]:
         path = os.path.join(eva, fname)
+        alt = os.path.join(eva, fname.replace("ner_", "entity_").replace("re_", "relation_"))
+        if not os.path.exists(path):
+            path = alt
         if os.path.exists(path):
             import pandas as pd
             out[key] = pd.read_csv(path).fillna("").to_dict("records")
