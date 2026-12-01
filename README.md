@@ -1,10 +1,10 @@
 # 实验3 · 医疗知识图谱对话系统
 
-按课件《专业综合实践-实验3-医疗知识图谱对话系统》实现。数据用天池中文医疗对话数据集，全量 75.2 万条问答，最终建成 251 个节点、9232 条关系的 TuGraph 图谱，配一个可以做 Text2Cypher 问答的可视化平台。
+数据用天池中文医疗对话数据集，全量 75.2 万条问答，最终建成 251 个节点、9232 条关系的 TuGraph 图谱，配一个可以做 Text2Cypher 问答的可视化平台。
 
-## 评分点与交付物对照
+## 内容与交付物对照
 
-| 评分模块 | 完成情况 | 报告位置 | 证据 |
+| 模块 | 完成情况 | 报告位置 | 证据 |
 |---|---|---|---|
 | 一、环境部署 | Docker 起 TuGraph，Python REST 客户端连通，Web 界面可登录 | 第 1 章 | `screenshots/01`–`03` |
 | 二、图谱构建 | 清洗 75.2 万条 → 词典 252 条 → 规则全量抽取 → 入库 251 节点 / 9232 关系 → 六维评分 Q=1.000 | 第 2 章 | `screenshots/04`–`14`、`evaluation/` |
@@ -69,17 +69,15 @@ medical_kg_qa/
 - 疾病间关系补充：`disease_relations.py` 全量扫描产出 256 条候选（并发症 114 / 相似 142），按 support≥2 入库 174 条，再经逐条人工抽检剔除 59 条，最终保留 **HAS_COMPLICATION 57、SIMILAR_TO 58**；抽检结论留痕于 `evaluation/disease_relations_review.csv`（keep/drop）；补齐后「肝硬化有哪些并发症」实测返回 6 条并带 qa_id 溯源；
 - 大模型链路：已按 OpenAI 兼容协议接入 DeepSeek 网关（`config/.env` 配置 `LLM_PROVIDER` / `LLM_BASE_URL` / `LLM_MODEL`，可切换通义千问）；Text2Cypher 在测试集实测合法率 1.0、命中率 1.0，`no_schema` 命中率 0.5，逐条明细见 `evaluation/detail_*.csv`；抽取小样落 `evaluation/llm_extract_sample.json`；
 - 金标准与评测：40 条（四类各 10 条）经「规则 + 大模型双路预标注 → 按规范审改」定稿为 `data/annotation/annotation_gold.csv`（实体 299、关系 99），剔除 132 项共现误标留痕 `annotation_gold_changes.csv`；`scripts/run_full_eval.py` 实测 **规则法 NER F1 0.428 / RE 0.195，大模型法 NER F1 0.938 / RE 0.600**，明细 `evaluation/ner_metrics.csv`、`re_metrics.csv`、`evaluation_errors.csv`（515 行）；
-- 报告产物：`reports/实验报告.md`（主文档）、`reports/实验报告.docx`（Word 版）、`reports/截图清单.md`，21 张配图与命令输出存 `reports/screenshots/`（07/08/10/11/12/14 由脚本生成，其余为页面实拍或命令输出）；
-- 待办：提交 GitHub 并在学习通填写仓库链接。
+- 报告产物：`reports/实验报告.md`（主文档）、`reports/实验报告.docx`（Word 版）、`reports/截图清单.md`，21 张配图与命令输出存 `reports/screenshots/`（07/08/10/11/12/14 由脚本生成，其余为页面实拍或命令输出）。
 
-## 数据复现与提交说明
+## 数据与复现
 
 - 原始对话数据集体积较大且为第三方数据，`data/raw/`、`qa_clean.csv`（521 MB）、`subset_sample.csv`、`extracted_nodes.csv`、`extracted_edges.csv` 等可再生大文件已在 `.gitignore` 中排除；仓库内以 `data/processed/extracted_edges_sample.csv`（300 行）保留抽取结果样例。
 - 复现链路：`clean_dialogue.py`（清洗）→ `mine_candidates.py` + `expand_dict.py`（词典）→ `batch_extract.py`（NER/RE 抽取）→ `import_demo.py` + `import_batch.py`（入库）→ `disease_relations.py` + `rebuild_disease_relations.py`（疾病间关系补充与降噪）→ `verify_graph.py`（验收）→ `preannotate.py` + `refine_gold.py` + `run_full_eval.py`（金标准与评测）→ `quality_score.py`（质量评分）。
-- `config/.env` 不入库；仓库仅保留 `.env.example`，大模型 Key 由使用者本地填写。
-- 提交包：`scripts/make_submission_zip.py` 生成 `medical_kg_qa_submission.zip`（约 2.6 MB，仅含代码、报告、截图与标注/评测结果）。
+- `config/.env` 不入库；仓库仅保留 `.env.example`，大模型 Key 本地填写。
 
-## 关键约定（对应老师强调点）
+## 关键约定
 
 - **名词入节点，动词入关系**：疾病/症状/药物/检查/科室为节点；有症状/用药/属科室/需检查/并发症等为关系。
 - **answer 字段**：答案正文既作为入库的答案来源，也作为关系证据；问题问法不作为医学事实。

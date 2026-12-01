@@ -3,8 +3,8 @@ pandas>=2.0
 openpyxl>=3.1
 jieba>=0.42.1
 
-# ---- TuGraph 客户端（二选一，按课件实验链路）----
-# REST 方式（课件 P4 提到的 requests / tugraph_rest.py 原理）
+# ---- TuGraph 客户端 ----
+# REST 方式（7070 端口，HTTP + JWT）
 requests>=2.31
 # Bolt 方式（7687 端口，Neo4j 兼容驱动；如用不到可不装）
 # neo4j>=5.0

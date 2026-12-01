@@ -6,7 +6,7 @@
 import os
 from graph_db import TuGraphClient
 
-EXPECT_NODES = 8          # 课件演示口径：疾病3 + 症状3 + 药物1 + 检查1（科室另计）
+EXPECT_NODES = 8          # 演示图口径：疾病3 + 症状3 + 药物1 + 检查1（科室另计）
 EXPECT_EDGES = 6
 CHECK_QUERY = {"disease": "糖尿病", "symptoms": ["多饮", "多尿"]}
 
