@@ -25,13 +25,15 @@ class TuGraphClient:
         _env()
         self.host = os.environ.get("TUGRAPH_HOST", "127.0.0.1")
         self.http_port = os.environ.get("TUGRAPH_HTTP_PORT", "7070")
-        self.user = os.environ.get("TUGRAPH_USER", "admin")
-        self.password = os.environ.get("TUGRAPH_PASSWORD", "73@TuGraph")
+        self.user = os.environ.get("TUGRAPH_USER", "")
+        self.password = os.environ.get("TUGRAPH_PASSWORD", "")
         self.graph = graph or os.environ.get("TUGRAPH_GRAPH", "medical_course_2026")
         self.base = f"http://{self.host}:{self.http_port}"
         self._token = None
 
     def login(self):
+        if not self.user or not self.password:
+            raise RuntimeError("未配置 TuGraph 账号密码：请在 config/.env 填写 TUGRAPH_USER 与 TUGRAPH_PASSWORD")
         resp = requests.post(
             f"{self.base}/login",
             json={"user": self.user, "password": self.password},

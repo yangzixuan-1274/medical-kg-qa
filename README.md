@@ -1,22 +1,14 @@
-# 实验3 · 医疗知识图谱对话系统
+# 医疗知识图谱对话系统
 
 数据用天池中文医疗对话数据集，全量 75.2 万条问答，最终建成 251 个节点、9232 条关系的 TuGraph 图谱，配一个可以做 Text2Cypher 问答的可视化平台。
 
-## 内容与交付物对照
-
-| 模块 | 完成情况 | 报告位置 | 证据 |
-|---|---|---|---|
-| 一、环境部署 | Docker 起 TuGraph，Python REST 客户端连通，Web 界面可登录 | 第 1 章 | `screenshots/01`–`03` |
-| 二、图谱构建 | 清洗 75.2 万条 → 词典 252 条 → 规则全量抽取 → 入库 251 节点 / 9232 关系 → 六维评分 Q=1.000 | 第 2 章 | `screenshots/04`–`14`、`evaluation/` |
-| 三、基础 Text2Cypher | Schema 感知 Prompt + 只读校验 + 7 条问答演示（含 2 条正确拒答） | 第 3 章 | `screenshots/15`–`16`、`evaluation/detail_text2cypher.csv` |
-| 四、功能测试与对比 | 6 条测试集，5 个变体消融；40 条金标准算规则法与大模型法的 P/R/F1 | 第 4 章、2.5 节 | `screenshots/11`、`12`、`17`、`evaluation/` |
-| 五、报告与提交 | 实验报告（md + docx，21 张截图）、README、完整可复现代码 | 全文 | `reports/` |
+仓库分四块：`scripts/` 是清洗、抽取、入库、评测的全套流水线；`schema/` 与 `prompts/` 放建模定义和各类 Prompt 模板；`evaluation/` 存测试集、指标和抽检记录；`backend/` 是 FastAPI 接口加单页前端。实验过程、数据和结论都写在 `reports/实验报告.md`（另附 Word 版），配图在 `reports/screenshots/`。
 
 ## 目录结构
 
 ```
 medical_kg_qa/
-├── requirements.txt        # 依赖清单
+├── requirements.txt        # 依赖
 ├── config/
 │   └── .env.example        # 大模型配置模板（真实 Key 不入库）
 ├── data/
@@ -30,11 +22,11 @@ medical_kg_qa/
 ├── backend/                # FastAPI 接口与单页前端
 └── reports/
     ├── 实验报告.md / .docx
-    ├── 截图清单.md
+    ├── 配图索引.md
     └── screenshots/        # 21 项截图与命令输出
 ```
 
-## 建议运行顺序（对应完成清单）
+## 运行流程
 
 1. 环境部署：启动 TuGraph → 连接测试 → 初始化 Schema → 导入演示 → 验证
 2. 数据：中文医疗对话数据集（GB18030）→ 字段盘点 → 清洗（空值/重复/科室归并）→ 全量保留 → 保留 answer 字段溯源
@@ -45,7 +37,7 @@ medical_kg_qa/
 7. 可视化：FastAPI + Cytoscape 单页（图谱/问答/Schema/评测）
 8. 报告：截图 + 文字说明，GitHub 提交
 
-## 脚本与产物对照
+## 脚本与产物
 
 | 阶段 | 脚本 / 文件 | 产物 |
 |---|---|---|
@@ -63,18 +55,20 @@ medical_kg_qa/
 | 实验 | `evaluation/test_set.csv`、`scripts/run_experiments.py` | `experiment_results.csv` |
 | 平台 | `backend/main.py`、`backend/index.html` | `http://127.0.0.1:8000/` |
 
-## 当前状态
+## 现在的样子
 
-- 已完成并实测通过：TuGraph 容器与 Python 连接；对话数据集清洗（799743 → 有效全量 751915）；词典扩充 252 条目；全量语料规则批量抽取 242 实体 / 9111 关系；**入库验收 251 节点、9232 关系，证据与 qa_id 零缺失**；基线问答在 6 条测试集上 Cypher 合法率 1.0、答案命中率 1.0；六维质量评分 Q=1.000（`evaluation/quality_score.csv`）；FastAPI 后端与可视化单页（`/api/graph` 全量返回）；
-- 疾病间关系补充：`disease_relations.py` 全量扫描产出 256 条候选（并发症 114 / 相似 142），按 support≥2 入库 174 条，再经逐条人工抽检剔除 59 条，最终保留 **HAS_COMPLICATION 57、SIMILAR_TO 58**；抽检结论留痕于 `evaluation/disease_relations_review.csv`（keep/drop）；补齐后「肝硬化有哪些并发症」实测返回 6 条并带 qa_id 溯源；
-- 大模型链路：已按 OpenAI 兼容协议接入 DeepSeek 网关（`config/.env` 配置 `LLM_PROVIDER` / `LLM_BASE_URL` / `LLM_MODEL`，可切换通义千问）；Text2Cypher 在测试集实测合法率 1.0、命中率 1.0，`no_schema` 命中率 0.5，逐条明细见 `evaluation/detail_*.csv`；抽取小样落 `evaluation/llm_extract_sample.json`；
-- 金标准与评测：40 条（四类各 10 条）经「规则 + 大模型双路预标注 → 按规范审改」定稿为 `data/annotation/annotation_gold.csv`（实体 299、关系 99），剔除 132 项共现误标留痕 `annotation_gold_changes.csv`；`scripts/run_full_eval.py` 实测 **规则法 NER F1 0.428 / RE 0.195，大模型法 NER F1 0.938 / RE 0.600**，明细 `evaluation/ner_metrics.csv`、`re_metrics.csv`、`evaluation_errors.csv`（515 行）；
-- 报告产物：`reports/实验报告.md`（主文档）、`reports/实验报告.docx`（Word 版）、`reports/截图清单.md`，21 张配图与命令输出存 `reports/screenshots/`（07/08/10/11/12/14 由脚本生成，其余为页面实拍或命令输出）。
+容器 `tugraph_demo` 常驻，Python 侧 REST 连接正常。清洗后的 751915 条全量语料跑完了规则抽取，词典 252 条，得到 242 个实体、9111 条关系；疾病间关系另补了一轮，256 条候选按 support≥2 入库 174 条，逐条核证据后留下 115 条（并发症 57、相似 58），抽检结论留在 `evaluation/disease_relations_review.csv`。库内最终 251 个节点、9232 条关系，证据和 qa_id 都没有缺失，六维质量评分 1.0。问「肝硬化有哪些并发症」能返回 6 条并带上溯源信息。
+
+大模型走 OpenAI 兼容协议接的 DeepSeek 网关，`config/.env` 里换 `LLM_PROVIDER` / `LLM_BASE_URL` / `LLM_MODEL` 就能切到通义千问。6 条测试集上 Cypher 合法率和答案命中率都是 1.0，去掉 Schema 的 `no_schema` 变体命中率掉到 0.5，逐条明细在 `evaluation/detail_*.csv`。
+
+40 条金标准（四类各 10 条）由规则和大模型双路预标注、再按规范审改定稿，得到 299 个实体、99 条关系，剔除的 132 项共现误标记在 `annotation_gold_changes.csv`。评测下来规则法 NER F1 0.428、RE 0.195，大模型法 NER F1 0.938、RE 0.600，515 行错误明细可以直接翻开看。
+
+报告主文档是 `reports/实验报告.md`，另导了 Word 版；21 张配图和命令输出在 `reports/screenshots/`。
 
 ## 数据与复现
 
 - 原始对话数据集体积较大且为第三方数据，`data/raw/`、`qa_clean.csv`（521 MB）、`subset_sample.csv`、`extracted_nodes.csv`、`extracted_edges.csv` 等可再生大文件已在 `.gitignore` 中排除；仓库内以 `data/processed/extracted_edges_sample.csv`（300 行）保留抽取结果样例。
-- 复现链路：`clean_dialogue.py`（清洗）→ `mine_candidates.py` + `expand_dict.py`（词典）→ `batch_extract.py`（NER/RE 抽取）→ `import_demo.py` + `import_batch.py`（入库）→ `disease_relations.py` + `rebuild_disease_relations.py`（疾病间关系补充与降噪）→ `verify_graph.py`（验收）→ `preannotate.py` + `refine_gold.py` + `run_full_eval.py`（金标准与评测）→ `quality_score.py`（质量评分）。
+- 复现链路：`clean_dialogue.py`（清洗）→ `mine_candidates.py` + `expand_dict.py`（词典）→ `batch_extract.py`（NER/RE 抽取）→ `import_demo.py` + `import_batch.py`（入库）→ `disease_relations.py` + `rebuild_disease_relations.py`（疾病间关系补充与降噪）→ `verify_graph.py`（入库回查）→ `preannotate.py` + `refine_gold.py` + `run_full_eval.py`（金标准与评测）→ `quality_score.py`（质量评分）。
 - `config/.env` 不入库；仓库仅保留 `.env.example`，大模型 Key 本地填写。
 
 ## 关键约定
