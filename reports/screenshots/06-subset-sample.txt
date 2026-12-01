@@ -5,7 +5,7 @@ group
 心血管      10
 其他内科     10
 
-已生成标注模板: C:\Users\DELL\Desktop\专业综合实践\3\medical_kg_qa\scripts\..\data\annotation\annotation_template.csv
+已生成标注模板: data\annotation\annotation_template.csv
 
 各方向样例:
 [消化/肝病] 消化内科 | 这是肛门湿疹吗?

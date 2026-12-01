@@ -4,7 +4,7 @@
 
 
 输入：data/processed/extracted_nodes.csv、extracted_edges.csv
-节点：读库内既有 id 判重，逐条 CREATE（单条失败不拖累其他）；关系：内存判重后逐条 MATCH-CREATE；证据截断到 200 字，避免超长属性写库失败；复用演示节点 id（同名不重复建）；兼容说明：本版本 MERGE / upsertVertex / UNWIND 存在 500/400 兼容问题，采用 CREATE。
+节点：读库内既有 id 判重，逐条 CREATE（单条失败不拖累其他）；关系：内存判重后逐条 MATCH-CREATE；证据截断到 200 字，避免超长属性写库失败；复用基础样例节点 id（同名不重复建）；兼容说明：本版本 MERGE / upsertVertex / UNWIND 存在 500/400 兼容问题，采用 CREATE。
 """
 import os
 import csv
@@ -17,7 +17,7 @@ from graph_db import TuGraphClient  # noqa: E402
 
 csv.field_size_limit(2 ** 31 - 1)
 PROC = os.path.join(BASE, "data", "processed")
-REVIEW = "课堂参考，未经医学核验"
+REVIEW = "未经医学核验，仅供参考"
 EVIDENCE_MAX = 200
 
 DEMO_NODES = {
@@ -53,7 +53,7 @@ def main():
     nodes = list(csv.DictReader(open(os.path.join(PROC, "extracted_nodes.csv"), encoding="utf-8-sig")))
     edges = list(csv.DictReader(open(os.path.join(PROC, "extracted_edges.csv"), encoding="utf-8-sig")))
 
-    # 库内既有 id（含演示），避免唯一索引冲突
+    # 库内既有 id（含基础样例），避免唯一索引冲突
     existing = {r["id"] for r in client.run_cypher("MATCH (n) RETURN n.id AS id", ignore_error=True)}
 
     node_ids = dict(DEMO_NODES)

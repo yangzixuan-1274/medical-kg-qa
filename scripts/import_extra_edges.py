@@ -58,7 +58,7 @@ def main():
     node_ids = {r["id"] for r in client.run_cypher("MATCH (n) RETURN n.id AS id", ignore_error=True) if r.get("id")}
     print(f"库内节点 {len(node_ids)}")
 
-    # 按名称建映射：库内既有演示节点用短 id（d1/d2/d3），不能按 dis_名称 硬拼
+    # 按名称建映射：库内既有节点用短 id（d1/d2/d3），不能按 dis_名称 硬拼
     name2id = {}
     for r in client.run_cypher("MATCH (n:Disease) RETURN n.id AS id, n.name AS name", ignore_error=True):
         if r.get("name") and r.get("id"):

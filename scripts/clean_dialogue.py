@@ -3,8 +3,7 @@
 阶段2 · 中文医疗对话数据集清洗与抽样（替代 cMedQA 流程）
 
 输入：
-  C:\\Users\\DELL\\Desktop\\专业综合实践\\3\\Chinese Medical Dialogue Dataset 中文医疗对话数据集
-  下各分科 CSV，字段 department,title,ask,answer，编码 GB18030。
+  data/raw 下各分科 CSV，字段 department,title,ask,answer，编码 GB18030；可用环境变量 RAW_DIR 指定其他目录。
 
 输出（data/processed/）：
   qa_clean.csv       清洗后问答对（分层抽样，供规则抽取与入库）
@@ -26,7 +25,7 @@ import random
 import collections
 
 BASE = os.path.join(os.path.dirname(__file__), "..")
-SRC_ROOT = r"C:\Users\DELL\Desktop\专业综合实践\3\Chinese Medical Dialogue Dataset 中文医疗对话数据集\chinese medical dialogue_datasets"
+SRC_ROOT = os.environ.get("RAW_DIR") or os.path.join(BASE, "data", "raw")
 OUT = os.path.join(BASE, "data", "processed")
 os.makedirs(OUT, exist_ok=True)
 

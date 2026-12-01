@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-演示数据导入：9 个节点、6 条关系
+基础样例数据导入：9 个节点、6 条关系
 兼容说明：本版本 TuGraph 的 MERGE / upsertVertex 过程存在 500 兼容问题，
 因此采用「先按主键查询判重 + CREATE 写入」的方式，可重复运行不产生重复数据。
 """
 from graph_db import TuGraphClient
 
-REVIEW = "课堂参考，未经医学核验"
+REVIEW = "未经医学核验，仅供参考"
 
 # (label, id, name, description, 额外属性)
 NODES = [
@@ -54,7 +54,7 @@ def main():
             props += f", {k}:'{v}'"
         client.run_cypher(f"CREATE (n:{label} {{{props}}}) RETURN n.id AS id")
         n_count += 1
-    print(f"新增节点 {n_count} 个（图内现有 {len(NODES)} 个演示节点）")
+    print(f"新增节点 {n_count} 个（图内现有 {len(NODES)} 个基础样例节点）")
 
     e_count = 0
     for rel, hl, hid, tl, tid, ev, scope, qa in EDGES:
@@ -66,7 +66,7 @@ def main():
             f"r.scope='{scope}', r.review_status='{REVIEW}' RETURN type(r) AS rel"
         )
         e_count += 1
-    print(f"新增关系 {e_count} 条（图内现有 {len(EDGES)} 条演示关系）")
+    print(f"新增关系 {e_count} 条（图内现有 {len(EDGES)} 条基础关系）")
 
 
 if __name__ == "__main__":

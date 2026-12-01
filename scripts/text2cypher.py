@@ -9,7 +9,7 @@ from llm_client import render, chat
 from cypher_guard import validate_readonly
 from graph_db import TuGraphClient
 
-REVIEW_STATUS = "课堂参考，未经医学核验"
+REVIEW_STATUS = "未经医学核验，仅供参考"
 
 
 def _strip_fence(text: str) -> str:
@@ -25,7 +25,7 @@ def _apply_switch(prompt: str, use_schema: bool, use_evidence: bool) -> str:
     if not use_schema:
         prompt = re.sub(
             r"【图谱 Schema】.*?(?=【生成要求】)",
-            "【图谱 Schema】\n（本对照实验：不向模型提供 Schema 定义）\n\n",
+            "【图谱 Schema】\n（本次对照：不提供 Schema 定义）\n\n",
             prompt, flags=re.S,
         )
     if not use_evidence:

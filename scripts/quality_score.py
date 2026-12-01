@@ -2,7 +2,7 @@
 """
 图谱六维质量评分
 维度：结构 S、证据 C、规范 N、关系 R、溯源 T、覆盖 V。
-权重为课堂讨论取值，可在报告中说明调整理由。
+权重为经验取值，可在报告中说明调整理由。
 Q = 0.15S + 0.15C + 0.20N + 0.25R + 0.15T + 0.10V
 各维度 0–1 打分，依据入库三元组的统计结果计算；数据库未就绪时给出空评分框架。
 """
@@ -30,7 +30,7 @@ def score(triples: pd.DataFrame):
     else:
         N = 1.0
     T = triples["qa_id"].fillna("").astype(bool).mean()
-    S = min(1.0, n / 50)  # 结构完整性：三元组规模相对教学图目标
+    S = min(1.0, n / 50)  # 结构完整性：三元组规模相对图谱目标
     V = min(1.0, triples["head"].nunique() / 20)  # 疾病覆盖
     dims = {"S": round(S, 3), "C": round(C, 3), "N": round(N, 3),
             "R": round(R, 3), "T": round(T, 3), "V": round(V, 3)}

@@ -66,7 +66,7 @@ def graph(limit: int = 2000):
 
 @app.post("/api/ask")
 def ask(req: AskReq):
-    # 优先大模型 Text2Cypher；未配置 Key 或生成失败时回退模板基线，保证链路可演示
+    # 优先大模型 Text2Cypher；未配置 Key 或生成失败时回退模板基线，保证链路可用
     result = llm_answer(req.question)
     if result.get("message", "").startswith("大模型未配置"):
         result = baseline_ask(req.question)

@@ -2,7 +2,7 @@
 
 数据用天池中文医疗对话数据集，全量 75.2 万条问答，最终建成 251 个节点、9232 条关系的 TuGraph 图谱，配一个可以做 Text2Cypher 问答的可视化平台。
 
-仓库分四块：`scripts/` 是清洗、抽取、入库、评测的全套流水线；`schema/` 与 `prompts/` 放建模定义和各类 Prompt 模板；`evaluation/` 存测试集、指标和抽检记录；`backend/` 是 FastAPI 接口加单页前端。实验过程、数据和结论都写在 `reports/实验报告.md`（另附 Word 版），配图在 `reports/screenshots/`。
+仓库分四块：`scripts/` 是清洗、抽取、入库、评测的全套流水线；`schema/` 与 `prompts/` 放建模定义和各类 Prompt 模板；`evaluation/` 存测试集、指标和抽检记录；`backend/` 是 FastAPI 接口加单页前端。实现过程、数据和结论都写在 `reports/实验报告.md`（另附 Word 版），配图在 `reports/screenshots/`。
 
 ## 目录结构
 
@@ -28,7 +28,7 @@ medical_kg_qa/
 
 ## 运行流程
 
-1. 环境部署：启动 TuGraph → 连接测试 → 初始化 Schema → 导入演示 → 验证
+1. 环境部署：启动 TuGraph → 连接测试 → 初始化 Schema → 导入基础样例 → 验证
 2. 数据：中文医疗对话数据集（GB18030）→ 字段盘点 → 清洗（空值/重复/科室归并）→ 全量保留 → 保留 answer 字段溯源
 3. 建模：Schema v1（5 节点 4 关系）→ 人工标注 40 条 → Schema v2（补疾病间关系）
 4. 抽取：规则法 / 大模型法 NER+RE → 多轮评测 P/R/F1 → 融合 → 质量评分 → 入库
@@ -49,10 +49,10 @@ medical_kg_qa/
 | 批量入库 | `scripts/import_batch.py` | 批量节点/关系写入 TuGraph |
 | 大模型抽取 | `scripts/llm_client.py`、`llm_extract.py` | 同上结构；小样落 `evaluation/llm_extract_sample.json` |
 | 评测 | `scripts/refine_gold.py`、`run_full_eval.py` | `annotation_gold.csv` → `ner_metrics.csv`、`re_metrics.csv`、`evaluation_errors.csv` |
-| 入库 | `scripts/init_schema.py`、`import_demo.py`、`verify_graph.py` | TuGraph 教学图 |
+| 入库 | `scripts/init_schema.py`、`import_demo.py`、`verify_graph.py` | TuGraph 图谱 |
 | 质量 | `scripts/quality_score.py` | 六维质量评分 |
 | Text2Cypher | `prompts/text2cypher_prompt.txt`、`scripts/cypher_guard.py`、`text2cypher.py` | 只读 Cypher + 答案证据 |
-| 实验 | `evaluation/test_set.csv`、`scripts/run_experiments.py` | `experiment_results.csv` |
+| 评测 | `evaluation/test_set.csv`、`scripts/run_experiments.py` | `experiment_results.csv` |
 | 平台 | `backend/main.py`、`backend/index.html` | `http://127.0.0.1:8000/` |
 
 ## 现在的样子

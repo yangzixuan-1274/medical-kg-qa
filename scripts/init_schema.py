@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-初始化教学图的 Schema，建图并创建顶点、边标签
+初始化图谱的 Schema，建图并创建顶点、边标签
 顶点/边标签均通过 db.createVertexLabelByJson / createEdgeLabelByJson 定义。
 子图：medical_course_2026（不存在则创建）；顶点标签：5 类（Disease/Symptom/Drug/Department/Examination）；边标签：6 类（含起止约束与溯源属性 qa_id/evidence/scope/review_status）。
 """
@@ -47,7 +47,7 @@ def main():
 
     # 1. 确保子图存在（已存在则忽略 500）
     client.run_cypher(
-        f"CALL dbms.graph.createGraph('{client.graph}', '医疗知识图谱教学图', 2045)",
+        f"CALL dbms.graph.createGraph('{client.graph}', '医疗知识图谱', 2045)",
         ignore_error=True,
     )
 

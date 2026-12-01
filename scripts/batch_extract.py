@@ -23,7 +23,7 @@ from rule_ner import load_dict, rule_ner  # noqa: E402
 from rule_re import rule_re  # noqa: E402
 
 PROC = os.path.join(BASE, "data", "processed")
-REVIEW = "课堂参考，未经医学核验"
+REVIEW = "未经医学核验，仅供参考"
 
 # 规则 RE 的关系名与 Schema 边标签对齐（RECOMMENDS_EXAM 统一为 REQUIRES_EXAM）
 REL_MAP = {"RECOMMENDS_EXAM": "REQUIRES_EXAM"}

@@ -10,7 +10,7 @@ import csv
 import collections
 
 BASE = os.path.join(os.path.dirname(__file__), "..")
-SRC_ROOT = r"C:\Users\DELL\Desktop\专业综合实践\3\Chinese Medical Dialogue Dataset 中文医疗对话数据集\chinese medical dialogue_datasets"
+SRC_ROOT = os.environ.get("RAW_DIR") or os.path.join(BASE, "data", "raw")
 
 csv.field_size_limit(2 ** 31 - 1)
 

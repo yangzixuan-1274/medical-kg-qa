@@ -7,7 +7,7 @@
 import re
 from graph_db import TuGraphClient
 
-REVIEW_STATUS = "课堂参考，未经医学核验"
+REVIEW_STATUS = "未经医学核验，仅供参考"
 
 # 意图 → (关系, 返回字段名, 中文问法)
 INTENTS = [

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-课堂标注子集选取：四个方向各 10 条，共 40 条
+标注子集选取：四个方向各 10 条，共 40 条
 从清洗后的全量 qa_clean.csv 按四个方向均衡抽取，输出待人工标注的模板表；
 实体/关系列留空，由人工填写作为评测金标准。
 """
@@ -55,7 +55,7 @@ def main():
 
     print("子集条数:", len(template))
     print(template["group"].value_counts().to_string())
-    print("\n已生成标注模板:", out)
+    print("\n已生成标注模板:", os.path.relpath(out, BASE))
     print("\n各方向样例:")
     for g in GROUPS:
         row = template[template["group"] == g].iloc[0]
