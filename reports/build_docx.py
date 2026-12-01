@@ -12,9 +12,10 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-MD = os.path.join(BASE, "技术报告.md")
+OUTER = os.path.abspath(os.path.join(BASE, "..", ".."))
+MD = os.path.join(OUTER, "医疗知识图谱问答系统.md")
 SHOT = os.path.join(BASE, "screenshots")
-OUT = os.environ.get("DOCX_OUT") or os.path.join(BASE, "技术报告.docx")
+OUT = os.environ.get("DOCX_OUT") or os.path.join(OUTER, "医疗知识图谱问答系统.docx")
 
 CN_FONT = "宋体"
 CN_HEI = "黑体"
@@ -141,9 +142,9 @@ def main():
             continue
 
         # 独立图片段落：![说明](screenshots/xx.png)
-        m_img = re.fullmatch(r"!\[(.*?)\]\(screenshots/([^)]+)\)", stripped)
+        m_img = re.fullmatch(r"!\[(.*?)\]\(([^)]*screenshots/[^)]+)\)", stripped)
         if m_img:
-            alt, fname = m_img.group(1), m_img.group(2)
+            alt, fname = m_img.group(1), os.path.basename(m_img.group(2))
             path = os.path.join(SHOT, fname)
             if os.path.exists(path):
                 try:
