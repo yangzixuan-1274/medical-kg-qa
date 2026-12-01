@@ -71,7 +71,6 @@ def rule_re(text, mentions=None, question: str = ""):
                         "evidence": _evidence(text, d["end"], t["start"]),
                         "scope": scope,
                     })
-    # 去重
     seen, uniq = set(), []
     for r in relations:
         k = (r["head"], r["rel"], r["tail"])

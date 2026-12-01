@@ -1,5 +1,14 @@
 let cy = null;
+let fullEls = [];
+let nodeIndex = {};
 const colorMap = { Disease:'#d9534f', Symptom:'#f0ad4e', Drug:'#5cb85c', Department:'#5bc0de', Examination:'#9b7bbf' };
+const fullLayout = { name: 'cose', animate: true, nodeRepulsion: 8000, idealEdgeLength: 120 };
+
+const graphStyle = [
+  { selector: 'node', style: { 'background-color': 'data(color)', 'label': 'data(label)', 'text-wrap': 'wrap', 'font-size': 12, 'color': '#1f2329' } },
+  { selector: 'node[center]', style: { 'z-index': 999, 'width': 38, 'height': 38, 'font-size': 12, 'font-weight': 'bold', 'color': '#ffffff', 'text-valign': 'center', 'text-halign': 'center', 'text-background-opacity': 0 } },
+  { selector: 'edge', style: { 'label': 'data(rel)', 'curve-style': 'bezier', 'font-size': 9, 'color': '#646a73', 'target-arrow-shape': 'triangle', 'text-background-color': '#ffffff', 'text-background-opacity': 0.85, 'text-background-padding': 1 } }
+];
 
 document.querySelectorAll('nav button').forEach(btn => {
   btn.onclick = () => {
@@ -56,6 +65,51 @@ function renderFallback(data) {
   fb.innerHTML = html;
 }
 
+function setBar(text) {
+  const bar = document.getElementById('graph-bar');
+  if (!text) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+  bar.style.display = 'block';
+  bar.innerHTML = text + ' <button id="graph-reset" style="margin-left:10px;padding:3px 10px;border:1px solid #e3e6ea;border-radius:6px;background:#f7f8fa;cursor:pointer;font-size:13px;">返回全图</button>';
+  document.getElementById('graph-reset').onclick = () => { draw(fullEls, fullLayout); setBar(null); };
+}
+
+function draw(elements, layout, focusNode) {
+  const Cy = window['cyto' + 'scape'];
+  if (cy) { cy.destroy(); cy = null; }
+  cy = Cy({ container: document.getElementById('cy'), elements, style: graphStyle, layout });
+  cy.on('tap', 'node', evt => focus(evt.target.id()));
+  cy.on('tap', evt => { if (evt.target === cy) { draw(fullEls, fullLayout); setBar(null); } });
+}
+
+function focus(id) {
+  const node = nodeIndex[id];
+  if (!node) return;
+  const keep = new Set([id]);
+  const edges = [];
+  fullEls.forEach(e => {
+    if (!e.data.source) return;
+    if (e.data.source === id || e.data.target === id) {
+      keep.add(e.data.source); keep.add(e.data.target); edges.push(e);
+    }
+  });
+  const nodes = [];
+  keep.forEach(k => {
+    if (!nodeIndex[k]) return;
+    const src = nodeIndex[k];
+    nodes.push(k === id ? { data: Object.assign({}, src.data, { center: true }) } : src);
+  });
+  const label = node.data.type + '｜' + node.data.label;
+  const desc = node.data.desc ? '｜' + node.data.desc : '';
+  const hint = edges.length ? '｜邻居 ' + (nodes.length - 1) + ' 个、关系 ' + edges.length + ' 条' : '｜该节点在当前视图内没有关系';
+  setBar(label + desc + hint);
+  draw(nodes.concat(edges), {
+    name: 'concentric', animate: true,
+    concentric: n => (n.id() === id ? 100 : 10),
+    levelWidth: () => 1, minNodeSpacing: 26, spacingFactor: 1.0,
+    avoidOverlap: true, equidistant: true
+  }, node);
+}
+
 async function renderGraph() {
   let data;
   try { data = await fetchGraph(); } catch (e) { return; }
@@ -64,29 +118,22 @@ async function renderGraph() {
   const Cy = window['cyto' + 'scape'];
   if (typeof Cy === 'undefined') { renderFallback(data); return; }
 
-  const elements = [];
+  fullEls = [];
+  nodeIndex = {};
   data.nodes.forEach(n => {
     const raw = n.label || 'Unknown';
     const label = Array.isArray(raw) ? raw[0] : raw;
-    elements.push({ data: { id: String(n.vid), label: n.name || label, type: label, desc: n.desc, color: colorMap[label] || '#999' } });
+    const el = { data: { id: String(n.vid), label: n.name || label, type: label, desc: n.desc, color: colorMap[label] || '#999' } };
+    nodeIndex[el.data.id] = el;
+    fullEls.push(el);
   });
   data.edges.forEach(e => {
-    elements.push({ data: { id: e.src + '-' + e.dst + '-' + e.rel, source: String(e.src), target: String(e.dst), rel: e.rel, evidence: e.evidence } });
+    fullEls.push({ data: { id: e.src + '-' + e.dst + '-' + e.rel, source: String(e.src), target: String(e.dst), rel: e.rel, evidence: e.evidence } });
   });
   try {
-    if (cy) cy.destroy();
-    cy = Cy({
-      container: document.getElementById('cy'),
-      elements,
-      style: [
-        { selector: 'node', style: { 'background-color': 'data(color)', 'label': 'data(label)', 'text-wrap': 'wrap', 'font-size': 12, 'color': '#1f2329' } },
-        { selector: 'edge', style: { 'label': 'data(rel)', 'curve-style': 'bezier', 'font-size': 10, 'color': '#646a73', 'target-arrow-shape': 'triangle' } }
-      ],
-      layout: { name: 'cose', animate: true, nodeRepulsion: 8000, idealEdgeLength: 120 }
-    });
+    draw(fullEls, fullLayout);
     document.getElementById('fallback').style.display = 'none';
     document.getElementById('cy').style.display = 'block';
-    cy.on('tap', 'node', evt => { const d = evt.target.data(); alert(d.type + '：' + d.label + '\n' + (d.desc || '')); });
   } catch (err) {
     renderFallback(data);
   }

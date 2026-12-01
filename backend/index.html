@@ -56,9 +56,10 @@
   </nav>
 
   <section id="graph" class="tab active">
+    <div id="graph-bar" class="muted" style="display:none;margin-bottom:10px;"></div>
     <div id="cy"></div>
     <div id="fallback"></div>
-    <p class="muted" style="margin-top:10px;">节点颜色按类型区分；点击节点可查看属性，边标签为关系类型。</p>
+    <p class="muted" style="margin-top:10px;">节点颜色按类型区分；点击节点以该节点为中心展开一跳邻域并列出属性，点击空白处返回全图，边标签为关系类型。</p>
   </section>
 
   <section id="ask" class="tab">
@@ -88,6 +89,6 @@
     <div class="card"><h3>错误明细（漏抽 / 误抽）</h3><table id="eva-err"></table></div>
   </section>
 
-  <script src="/static/app.js?v=9"></script>
+  <script src="/static/app.js?v=10"></script>
 </body>
 </html>

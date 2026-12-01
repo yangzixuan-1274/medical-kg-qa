@@ -72,7 +72,6 @@ def main():
                     "qa_id": qid, "source_field": "answer",
                 }
 
-    # 写节点
     with open(os.path.join(PROC, "extracted_nodes.csv"), "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["type", "standard_name", "aliases", "source_qids", "mention_count"])
@@ -80,7 +79,6 @@ def main():
             w.writerow([typ, name, "|".join(sorted(a for a in n["aliases"] if a)),
                         "|".join(sorted(n["qids"])), n["count"]])
 
-    # 写关系
     with open(os.path.join(PROC, "extracted_edges.csv"), "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["head", "rel", "tail", "evidence", "scope", "qa_id", "source_field"])
