@@ -68,7 +68,7 @@ scripts/          清洗、抽取、入库、问答、评测、绘图六组脚�
 
 ## 数据说明
 
-原始语料（7 个分科 CSV，358 MB）与 cMedQA 对照数据（87 MB）体量超过版本库承载能力，未纳入仓库，可按天池同名数据集重新下载后放回本地目录复现。清洗输出 `qa_clean.csv`、分层子集 `subset_sample.csv`、抽取结果 `extracted_nodes.csv` 与 `extracted_edges.csv` 同理保留在本地。
+原始语料（7 个分科 CSV，358 MB）体量超过版本库承载能力，未纳入仓库，可按天池同名数据集重新下载后置于 `data/raw/` 复现，脚本按子目录递归读取，科室层级可原样保留。清洗输出 `qa_clean.csv`、分层子集 `subset_sample.csv`、抽取结果 `extracted_nodes.csv` 与 `extracted_edges.csv` 同理保留在本地。
 
 仓库保留的是可核对的小体量产物：字段映射表、医学词典、标注金标准、评测指标与全部处理脚本。按上述脚本顺序执行即可由原始语料重建图谱，`reports/screenshots/` 下每一步都有对应的命令输出或界面留存，可与报告正文逐条对照。
 

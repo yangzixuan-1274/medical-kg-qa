@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-阶段2 · 中文医疗对话数据集清洗与抽样（替代 cMedQA 流程）
+阶段2 · 中文医疗对话数据集清洗与抽样
 
 输入：
-  data/raw 下各分科 CSV，字段 department,title,ask,answer，编码 GB18030；可用环境变量 RAW_DIR 指定其他目录。
+  各分科 CSV 目录，字段 department,title,ask,answer，编码 GB18030；默认 data/raw，可用环境变量 RAW_DIR 指定。
 
 输出（data/processed/）：
-  qa_clean.csv       清洗后问答对（分层抽样，供规则抽取与入库）
+  qa_clean.csv       清洗后问答对（全量，供规则抽取与入库）
   field_mapping.csv  字段处置记录
   clean_report.txt   清洗统计、科室归并与丢弃原因
 
