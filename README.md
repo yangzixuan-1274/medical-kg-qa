@@ -2,7 +2,7 @@
 
 把中文医患对话转成结构化知识图谱，并在图谱之上提供自然语言问答与可视化核查平台。
 
-数据源：天池中文医疗对话数据集（799743 条问答，清洗后 751915 条全量参与抽取）
+数据源：[Chinese Medical Dialogue Data](https://github.com/Toyhom/Chinese-medical-dialogue-data) 中文医疗对话数据集（799743 条问答，清洗后 751915 条全量参与抽取）
 图数据库：TuGraph　问答模型：DeepSeek（OpenAI 兼容协议，可切换通义千问）
 
 ![从原始语料到问答平台的处理链路](reports/screenshots/24-pipeline.png)
@@ -68,7 +68,7 @@ scripts/          清洗、抽取、入库、问答、评测、绘图六组脚�
 
 ## 数据说明
 
-原始语料（7 个分科 CSV，358 MB）体量超过版本库承载能力，未纳入仓库，可按天池同名数据集重新下载后置于 `data/raw/` 复现，脚本按子目录递归读取，科室层级可原样保留。清洗输出 `qa_clean.csv`、分层子集 `subset_sample.csv`、抽取结果 `extracted_nodes.csv` 与 `extracted_edges.csv` 同理保留在本地。
+原始语料为 [Chinese Medical Dialogue Data](https://github.com/Toyhom/Chinese-medical-dialogue-data) 的六个科室 CSV 加一份内科抽样文件（合计 358 MB）。仓库公开统计为 792099 条问答对，加上抽样文件后共 799743 条。该数据集体量超过版本库承载能力，未纳入仓库，可按 GitHub 仓库重新下载后置于 `data/raw/` 复现，脚本按子目录递归读取，科室层级可原样保留。清洗输出 `qa_clean.csv`、分层子集 `subset_sample.csv`、抽取结果 `extracted_nodes.csv` 与 `extracted_edges.csv` 同理保留在本地。
 
 仓库保留的是可核对的小体量产物：字段映射表、医学词典、标注金标准、评测指标与全部处理脚本。按上述脚本顺序执行即可由原始语料重建图谱，`reports/screenshots/` 下每一步都有对应的命令输出或界面留存，可与报告正文逐条对照。
 
